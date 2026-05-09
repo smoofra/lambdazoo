@@ -29,7 +29,7 @@ badS = λx. λy. λz. x z y z
 `
 
 test("parse toplevel declarations", () => {
-    const [id, meta, S, badS, S2] = parseToplevel(src)
+    const [id, meta, S, S2, badS] = parseToplevel(src)
     expect(id.name).toEqual("id")
     expect(termTree(id.term)).toEqual("(λx.x)")
     expect(meta.name).toEqual("meta")
