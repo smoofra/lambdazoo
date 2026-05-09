@@ -86,8 +86,15 @@ semantics.addOperation<Term<λ0>>('term()', {
     Identifier(x) {
         return {kind: "identifier", name: x.sourceString}
     },
-    Lambda(_, arg, __, term) {
+    Lambda_inline(_, arg, __, term) {
         return {kind: "lambda", argument: S(arg).identifier(), term: S(term).term()}
+    },
+    Lambda_block(_, arg, __, _lbrace, firstTerm, _seps, restTerms, _rbrace) {
+        let body: Term<λ0> = S(firstTerm).term()
+        for (const t of restTerms.children) {
+            body = {kind: "call", func: body, argument: S(t).term()}
+        }
+        return {kind: "lambda", argument: S(arg).identifier(), term: body}
     },
     Parens(_, term, __) {
         return S(term).term()

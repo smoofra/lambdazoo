@@ -2,7 +2,8 @@ UntypedLambdaCalculus {
     Term = IndentedCall | Call | Term1
     Term1 = Parens | Lambda | Identifier
     Parens = "(" Term ")"
-    Lambda = "λ" Identifier "." Term
+    Lambda = "λ" Identifier "." "__LBRACE__" Term ("__SEP__" Term)* "__RBRACE__"  -- block
+           | "λ" Identifier "." Term                                               -- inline
     IndentedCall = Applicable "__LBRACE__" Term ("__SEP__" Term)* "__RBRACE__"
     Applicable = Call | Term1
     Call = Term1 (~Declaration Term1)+

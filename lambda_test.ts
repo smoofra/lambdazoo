@@ -32,6 +32,18 @@ test("nested indented application", () => {
     expect(termTree(parseTerm("f\n  g\n    x\n  y"))).toEqual("((f (g x)) y)")
 })
 
+test("multi-line lambda body (single term)", () => {
+    expect(termTree(parseTerm("λx.\n  x"))).toEqual("(λx.x)")
+})
+
+test("multi-line lambda body (indented call)", () => {
+    expect(termTree(parseTerm("λx.\n  f\n    x"))).toEqual("(λx.(f x))")
+})
+
+test("multi-line lambda body (multiple items)", () => {
+    expect(termTree(parseTerm("λx.\n  f\n  x"))).toEqual("(λx.(f x))")
+})
+
 test("translate to javascript", () => {
     const two = eval(toJavascript(parseTerm("λx. λ y . x (x y)")))
     const inc = (x:number) => x + 1
