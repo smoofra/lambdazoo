@@ -122,7 +122,7 @@ semantics.addOperation<Declaration<λ0>[]>('toplevel()', {
 
 export function parseTerm(s: string): Term<λ0> {
     const m = grammar.match(s, "Term")
-    if (!m.succeeded()) {
+    if (m.failed()) {
         throw new Error(m.message)
     }
     return S(semantics(m)).term()
@@ -130,7 +130,7 @@ export function parseTerm(s: string): Term<λ0> {
 
 export function parseToplevel(s: string): Declaration<λ0>[] {
     const m = grammar.match(s, "Toplevel")
-    if (!m.succeeded()) {
+    if (m.failed()) {
         throw new Error(m.message)
     }
     return S(semantics(m)).toplevel()

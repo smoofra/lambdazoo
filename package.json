@@ -6,12 +6,12 @@
   "author": "Lawrence D'Anna <larry@elder-gods.org>",
   "license": "MIT",
   "dependencies": {
-    "ohm-js": "^17.1.0"
+    "ohm-js": "^17.5.0"
   },
   "scripts": {
     "generate": "ohm generateBundles --esm --withTypes *.ohm"
   },
   "devDependencies": {
-    "@ohm-js/cli": "^2.0.0"
+    "@ohm-js/cli": "^2.0.1"
   }
 }
