@@ -14,14 +14,24 @@ test("bind calls stronger than lambda", () => {
 const src = `
 id = λx. x
 meta = λx. x x
+
+S = λx. λy. λz.
+    x
+        z
+        y z
+
+badS = λx. λy. λz. x z y z
+
 `
 
 test("parse toplevel declarations", () => {
-    const [id, meta] = parseToplevel(src)
+    const [id, meta, S, badS] = parseToplevel(src)
     expect(id.name).toEqual("id")
     expect(termTree(id.term)).toEqual("(λx.x)")
     expect(meta.name).toEqual("meta")
     expect(termTree(meta.term)).toEqual("(λx.(x x))")
+    expect(termTree(S.term)).toEqual("(λx.(λy.(λz.((x z) (y z)))))")
+    expect(termTree(badS.term)).toEqual("(λx.(λy.(λz.(((x z) y) z))))")
 })
 
 test("indented application", () => {
