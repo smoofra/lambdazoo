@@ -1,9 +1,8 @@
 
 import * as ohm from 'ohm-js'
 
-// @ts-types="./lambda.ohm-bundle.d.ts"
-import grammar, {UntypedLambdaCalculusSemantics} from './lambda.ohm-bundle.js'
-import { patch } from './builtins.js'
+import grammar, {UntypedLambdaCalculusSemantics} from './lambda.ohm-bundle'
+import { patch } from './builtins'
 
 patch(grammar)
 export { grammar }

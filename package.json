@@ -9,9 +9,13 @@
     "ohm-js": "^17.5.0"
   },
   "scripts": {
+    "test": "bun test",
+    "check": "bun run tsc",
     "generate": "ohm generateBundles --esm --withTypes *.ohm"
   },
   "devDependencies": {
-    "@ohm-js/cli": "^2.0.1"
+    "@ohm-js/cli": "^2.0.1",
+    "@types/bun": "^1.3.13",
+    "typescript": "^6.0.3"
   }
 }

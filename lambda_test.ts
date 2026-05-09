@@ -1,13 +1,13 @@
 
-import { assertEquals } from "@std/assert";
-import {termTree, toJavascript, parseTerm, parseToplevel} from "./lambda.ts"
+import { expect, test } from "bun:test";
+import {termTree, toJavascript, parseTerm, parseToplevel} from "./lambda"
 
-Deno.test("left association", () => {
-    assertEquals(termTree(parseTerm("FOO BAR BAZ QUUX")), "(((FOO BAR) BAZ) QUUX)");
+test("left association", () => {
+    expect(termTree(parseTerm("FOO BAR BAZ QUUX"))).toEqual("(((FOO BAR) BAZ) QUUX)");
 })
 
-Deno.test("bind calls stronger than lambda", () => {
-    assertEquals(termTree(parseTerm("λ x . x x")), "(λx.(x x))")
+test("bind calls stronger than lambda", () => {
+    expect(termTree(parseTerm("λ x . x x"))).toEqual("(λx.(x x))")
 })
 
 
@@ -16,17 +16,17 @@ id = λx. x
 meta = λx. x x
 `
 
-Deno.test("parse toplevel declarations", () => {
+test("parse toplevel declarations", () => {
     const [id, meta] = parseToplevel(src)
-    assertEquals(id.name, "id")
-    assertEquals(termTree(id.term), "(λx.x)")
-    assertEquals(meta.name, "meta")
-    assertEquals(termTree(meta.term), "(λx.(x x))")
+    expect(id.name).toEqual("id")
+    expect(termTree(id.term)).toEqual("(λx.x)")
+    expect(meta.name).toEqual("meta")
+    expect(termTree(meta.term)).toEqual("(λx.(x x))")
 })
 
-Deno.test("translate to javascript", () => {
+test("translate to javascript", () => {
     const two = eval(toJavascript(parseTerm("λx. λ y . x (x y)")))
     const inc = (x:number) => x + 1
-    assertEquals(two(inc)(0), 2)
-    assertEquals(two(inc)(1), 3)
+    expect(two(inc)(0)).toEqual(2)
+    expect(two(inc)(1)).toEqual(3)
 })
