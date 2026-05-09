@@ -2,9 +2,8 @@
 import * as ohm from 'ohm-js'
 
 import grammar, {UntypedLambdaCalculusSemantics} from './lambda.ohm-bundle'
-import { patch, preprocess } from './builtins'
+import { preprocess } from './builtins'
 
-patch(grammar)
 export { grammar }
 
 type Language = {
@@ -126,7 +125,7 @@ semantics.addOperation<string>('identifier()', {
 })
 
 semantics.addOperation<Declaration<λ0>>('declaration()', {
-    Declaration(_, name, __, term) {
+    Declaration(name, _, term) {
         return {kind: "let", name: S(name).identifier(), term: S(term).term()}
     }
 })

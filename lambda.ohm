@@ -9,8 +9,6 @@ UntypedLambdaCalculus {
     Call = Term1 (~Declaration Term1)+
     Identifier = identifer
     identifer = letter alnum*
-    Declaration = StartOfLine Identifier "=" Term
+    Declaration = Identifier "=" Term
     Toplevel = Declaration*
-
-    StartOfLine = "dummy"
 }
