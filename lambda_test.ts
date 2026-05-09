@@ -24,6 +24,14 @@ test("parse toplevel declarations", () => {
     expect(termTree(meta.term)).toEqual("(λx.(x x))")
 })
 
+test("indented application", () => {
+    expect(termTree(parseTerm("f\n  x\n  y"))).toEqual("((f x) y)")
+})
+
+test("nested indented application", () => {
+    expect(termTree(parseTerm("f\n  g\n    x\n  y"))).toEqual("((f (g x)) y)")
+})
+
 test("translate to javascript", () => {
     const two = eval(toJavascript(parseTerm("λx. λ y . x (x y)")))
     const inc = (x:number) => x + 1

@@ -2,7 +2,7 @@
 import * as ohm from 'ohm-js'
 
 import grammar, {UntypedLambdaCalculusSemantics} from './lambda.ohm-bundle'
-import { patch } from './builtins'
+import { patch, preprocess } from './builtins'
 
 patch(grammar)
 export { grammar }
@@ -99,6 +99,17 @@ semantics.addOperation<Term<λ0>>('term()', {
         }
         return t
     },
+    IndentedCall(applicable, _lbrace, firstArg, _seps, restArgs, _rbrace) {
+        let t : Term<λ0> = S(applicable).term()
+        t = {kind: "call", func: t, argument: S(firstArg).term()}
+        for (const arg of restArgs.children) {
+            t = {kind: "call", func: t, argument: S(arg).term()}
+        }
+        return t
+    },
+    Applicable(node) {
+        return S(node).term()
+    },
 })
 
 semantics.addOperation<string>('identifier()', {
@@ -120,7 +131,7 @@ semantics.addOperation<Declaration<λ0>[]>('toplevel()', {
 })
 
 export function parseTerm(s: string): Term<λ0> {
-    const m = grammar.match(s, "Term")
+    const m = grammar.match(preprocess(s), "Term")
     if (m.failed()) {
         throw new Error(m.message)
     }
@@ -128,7 +139,7 @@ export function parseTerm(s: string): Term<λ0> {
 }
 
 export function parseToplevel(s: string): Declaration<λ0>[] {
-    const m = grammar.match(s, "Toplevel")
+    const m = grammar.match(preprocess(s), "Toplevel")
     if (m.failed()) {
         throw new Error(m.message)
     }
